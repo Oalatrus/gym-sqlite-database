@@ -6,6 +6,18 @@ to enforce paid membership coverage, class capacity, trainer availability, and
 payment and attendance history. All people are John Doe or Jane Doe placeholders;
 use IDs to distinguish them. Emails use `example.com`; phone numbers are omitted.
 
+## Database diagram
+
+```mermaid
+erDiagram
+    MEMBER ||..o{ MEMBERSHIP : holds
+    MEMBERSHIP_PLAN ||..o{ MEMBERSHIP : defines
+    MEMBERSHIP ||..o{ PAYMENT : receives
+    TRAINER ||..o{ FITNESS_CLASS : leads
+    FITNESS_CLASS ||..o{ CLASS_BOOKING : has
+    MEMBER ||..o{ CLASS_BOOKING : makes
+```
+
 ## Run locally
 
 Use the SQLite CLI (3.37+) from this folder with a new database file:
